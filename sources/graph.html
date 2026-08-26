@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codebase Dependency Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: rgba(15, 23, 42, 0.75);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-color: #38bdf8;
+            --font-family: 'Outfit', sans-serif;
+            --code-family: 'Space Grotesk', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #f1f5f9;
+            font-family: var(--font-family);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        #canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Glassmorphic Panels */
+        .glass-panel {
+            position: absolute;
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Top Bar with Search */
+        .top-bar {
+            top: 24px;
+            left: 24px;
+            right: 24px;
+            height: 70px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--code-family);
+            font-weight: 700;
+            color: #0b0f19;
+        }
+
+        .brand-title h1 {
+            font-size: 18px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f8fafc, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-title p {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-container {
+            position: relative;
+            width: 350px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 10px 16px 10px 40px;
+            color: #fff;
+            font-family: var(--font-family);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            fill: #64748b;
+        }
+
+        /* Left Filter Sidebar */
+        .left-sidebar {
+            top: 114px;
+            bottom: 24px;
+            left: 24px;
+            width: 280px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 5;
+        }
+
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .filter-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .filter-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .checkbox-custom {
+            width: 16px;
+            height: 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.1s ease;
+        }
+
+        .filter-item.active .checkbox-custom {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .checkbox-custom::after {
+            content: '✓';
+            font-size: 10px;
+            color: #0b0f19;
+            font-weight: bold;
+            display: none;
+        }
+
+        .filter-item.active .checkbox-custom::after {
+            display: block;
+        }
+
+        /* Right Inspector Sidebar */
+        .right-sidebar {
+            top: 114px;
+            bottom: 24px;
+            right: 24px;
+            width: 350px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 5;
+            transform: translateX(0);
+        }
+
+        .right-sidebar.hidden {
+            transform: translateX(390px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .node-title-container {
+            margin-bottom: 16px;
+        }
+
+        .node-title-name {
+            font-family: var(--code-family);
+            font-size: 20px;
+            font-weight: 700;
+            word-break: break-all;
+        }
+
+        .node-title-path {
+            font-size: 11px;
+            color: #64748b;
+            word-break: break-all;
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-card-val {
+            font-family: var(--code-family);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--accent-color);
+        }
+
+        .stat-card-lbl {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+        }
+
+        .dep-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .dep-header {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .dep-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .dep-link {
+            font-family: var(--code-family);
+            font-size: 12px;
+            color: #cbd5e1;
+            padding: 6px 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+
+        .dep-link:hover {
+            background: rgba(56, 189, 248, 0.08);
+            border-color: rgba(56, 189, 248, 0.3);
+            color: var(--accent-color);
+        }
+
+        .dep-link-dir {
+            font-size: 9px;
+            color: #64748b;
+        }
+
+        /* Dynamic Overlay Panel for loading JSON */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(11, 15, 25, 0.95);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .overlay-card {
+            width: 500px;
+            background: #111827;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .overlay-card h2 {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .overlay-card p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .overlay-card textarea {
+            width: 100%;
+            height: 150px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 12px;
+            color: #fff;
+            font-family: var(--code-family);
+            font-size: 11px;
+            resize: none;
+            outline: none;
+        }
+
+        .overlay-card textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .overlay-btn {
+            background: var(--accent-color);
+            color: #0b0f19;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .overlay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Autocomplete Suggestions */
+        .suggestions {
+            position: absolute;
+            top: 55px;
+            left: 0;
+            right: 0;
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            max-height: 250px;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 100;
+        }
+
+        .suggestion-item {
+            padding: 10px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: var(--code-family);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--accent-color);
+        }
+
+        .suggestion-type {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        /* Controls Panel */
+        .controls {
+            position: absolute;
+            bottom: 24px;
+            left: 320px;
+            padding: 8px 12px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #cbd5e1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .control-btn.active {
+            background: var(--accent-color);
+            color: #0b0f19;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+    <!-- Top Bar -->
+    <div class="glass-panel top-bar">
+        <div class="brand">
+            <div class="brand-logo">&lt;/&gt;</div>
+            <div class="brand-title">
+                <h1>Dependency Visualizer</h1>
+                <p>Interactive Codebase Graph</p>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" class="search-input" id="search-input" placeholder="Search file or library...">
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+    </div>
+
+    <!-- Left Sidebar -->
+    <div class="glass-panel left-sidebar">
+        <div>
+            <h3 class="section-title">Communities / Layers</h3>
+            <ul class="filter-list" id="filter-list"></ul>
+        </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="glass-panel right-sidebar hidden" id="right-sidebar">
+        <div>
+            <span class="badge" id="inspector-badge">Core</span>
+            <div class="node-title-container">
+                <div class="node-title-name" id="inspector-name">Game.js</div>
+                <div class="node-title-path" id="inspector-path">/sources/Game/Game.js</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-card-val" id="inspector-imports">0</span>
+                <span class="stat-card-lbl">Imports</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card-val" id="inspector-imported-by">0</span>
+                <span class="stat-card-lbl">Imported By</span>
+            </div>
+        </div>
+
+        <div class="dep-container">
+            <div class="dep-header">Imports (Dependencies)</div>
+            <ul class="dep-list" id="inspector-imports-list"></ul>
+            
+            <div class="dep-header" style="margin-top: 14px;">Imported By (Dependents)</div>
+            <ul class="dep-list" id="inspector-imported-list"></ul>
+        </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="controls">
+        <button class="control-btn active" id="btn-physics">Physics On</button>
+        <button class="control-btn" id="btn-reset">Reset Simulation</button>
+        <button class="control-btn" id="btn-fit">Center View</button>
+    </div>
+
+    <!-- Load Data Overlay Fallback -->
+    <div class="overlay" id="overlay">
+        <div class="overlay-card">
+            <h2>Load Graph Data</h2>
+            <p>Scanning the project using <code>node codebase-visualizer/parser.js</code> will generate a <code>graph_data.json</code> file. Paste its contents below to load the visualizer locally.</p>
+            <textarea id="json-input" placeholder="Paste graph_data.json content here..."></textarea>
+            <button class="overlay-btn" id="btn-load-json">Visualize Codebase</button>
+        </div>
+    </div>
+
+    <script>
+        // Custom Category Color Scheme generator
+        const TYPE_COLORS = {
+            'Core / Engine': '#38bdf8', // Blue
+            'World Area': '#4ade80',    // Green
+            'Input Control': '#fb923c',  // Orange
+            'User Interface': '#f472b6', // Pink
+            'Utility': '#a78bfa',        // Violet
+            'Data / Config': '#fbbf24',   // Amber
+            '3D Model / Asset': '#2dd4bf', // Teal
+            'External Library': '#f87171' // Red
+        };
+
+        // Extra dynamic colors fallback
+        const DYNAMIC_COLORS = ['#ec4899', '#f43f5e', '#10b981', '#6366f1', '#eab308'];
+        let colorCounter = 0;
+
+        function getTypeColor(type) {
+            if (TYPE_COLORS[type]) return TYPE_COLORS[type];
+            // Assign dynamic color
+            TYPE_COLORS[type] = DYNAMIC_COLORS[colorCounter % DYNAMIC_COLORS.length];
+            colorCounter++;
+            return TYPE_COLORS[type];
+        }
+
+        // State variables
+        let rawData = null;
+        let activeNodes = [];
+        let activeLinks = [];
+        let visibleCategories = new Set();
+        let degreeMap = new Map();
+
+        // Node detail records
+        let incomingLinks = new Map();
+        let outgoingLinks = new Map();
+
+        // Viewport Transform variables (Panning & Zooming)
+        let scale = 1.0;
+        let offsetX = 0;
+        let offsetY = 0;
+        let targetScale = 1.0;
+        let targetOffsetX = 0;
+        let targetOffsetY = 0;
+        let smoothView = true;
+
+        // Physics toggle
+        let runPhysics = true;
+
+        // Mouse tracking
+        let isMouseDown = false;
+        let startX = 0, startY = 0;
+        let isPanning = false;
+
+        // Interactive entities
+        let hoveredNode = null;
+        let activeNode = null;
+        let dragNode = null;
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const overlay = document.getElementById("overlay");
+        const searchInput = document.getElementById("search-input");
+        const suggestionsBox = document.getElementById("suggestions");
+
+        // Handle Canvas resizing
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            if (offsetX === 0 && offsetY === 0) {
+                offsetX = targetOffsetX = canvas.width / 2;
+                offsetY = targetOffsetY = canvas.height / 2;
+            }
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        // Try to fetch graph_data.json on startup
+        fetch('graph_data.json')
+            .then(res => {
+                if (!res.ok) throw new Error("JSON load issue");
+                return res.json();
+            })
+            .then(data => {
+                loadGraphData(data);
+                overlay.classList.add("hidden");
+            })
+            .catch(err => {
+                console.log("⚠️ Could not load graph_data.json automatically. Showing fallback input card.");
+            });
+
+        // Handle manual JSON paste
+        document.getElementById("btn-load-json").addEventListener("click", () => {
+            const input = document.getElementById("json-input").value;
+            try {
+                const data = JSON.parse(input);
+                loadGraphData(data);
+                overlay.classList.add("hidden");
+            } catch (e) {
+                alert("❌ Invalid JSON structure. Please check and try again.");
+            }
+        });
+
+        // Setup loaded data state
+        function loadGraphData(data) {
+            rawData = data;
+
+            // Extract unique categories
+            const categories = new Set();
+            data.nodes.forEach(n => {
+                categories.add(n.type);
+            });
+
+            // Initialize all categories to active
+            visibleCategories = new Set(categories);
+
+            // Calculate connections mapping
+            incomingLinks = new Map();
+            outgoingLinks = new Map();
+            data.nodes.forEach(n => {
+                incomingLinks.set(n.id, []);
+                outgoingLinks.set(n.id, []);
+            });
+
+            data.links.forEach(l => {
+                if (outgoingLinks.has(l.source)) {
+                    outgoingLinks.get(l.source).push(l.target);
+                }
+                if (incomingLinks.has(l.target)) {
+                    incomingLinks.get(l.target).push(l.source);
+                }
+            });
+
+            buildFilterUI();
+            updateActiveGraph(true);
+            triggerFlowPulses();
+            setInterval(triggerFlowPulses, 5000);
+        }
+
+        // Render Legend Filter UI
+        function buildFilterUI() {
+            const filterList = document.getElementById("filter-list");
+            filterList.innerHTML = "";
+
+            // Group nodes by category type to show counts
+            const counts = {};
+            rawData.nodes.forEach(n => {
+                counts[n.type] = (counts[n.type] || 0) + 1;
+            });
+
+            const sortedTypes = Object.keys(counts).sort();
+
+            for (const type of sortedTypes) {
+                const li = document.createElement("li");
+                li.className = "filter-item active";
+                li.innerHTML = `
+                    <div class="filter-info">
+                        <span class="filter-dot" style="background: ${getTypeColor(type)}; box-shadow: 0 0 6px ${getTypeColor(type)}"></span>
+                        <span>${type} <span style="color: #64748b; font-size: 11px;">(${counts[type]})</span></span>
+                    </div>
+                    <div class="checkbox-custom"></div>
+                `;
+
+                li.addEventListener("click", () => {
+                    if (visibleCategories.has(type)) {
+                        visibleCategories.delete(type);
+                        li.classList.remove("active");
+                    } else {
+                        visibleCategories.add(type);
+                        li.classList.add("active");
+                    }
+                    updateActiveGraph(false);
+                });
+
+                filterList.appendChild(li);
+            }
+        }
+
+        // Filter and rebuild active nodes/links list
+        function updateActiveGraph(resetPositions) {
+            if (!rawData) return;
+
+            // Re-evaluate nodes
+            activeNodes = rawData.nodes.filter(n => visibleCategories.has(n.type));
+            const activeNodeIds = new Set(activeNodes.map(n => n.id));
+
+            // Re-evaluate links connecting active nodes
+            activeLinks = rawData.links.filter(l => activeNodeIds.has(l.source) && activeNodeIds.has(l.target));
+
+            // Reset sizes & degrees
+            degreeMap.clear();
+            activeNodes.forEach(n => degreeMap.set(n.id, 0));
+            activeLinks.forEach(l => {
+                degreeMap.set(l.source, (degreeMap.get(l.source) || 0) + 1);
+                degreeMap.set(l.target, (degreeMap.get(l.target) || 0) + 1);
+            });
+
+            // Adjust physical constraints
+            activeNodes.forEach((node, i) => {
+                const degree = degreeMap.get(node.id) || 0;
+                node.radius = 8 + Math.min(degree * 1.5, 30);
+                node.mass = node.radius * 2;
+
+                if (resetPositions || node.x === undefined) {
+                    const angle = (i / activeNodes.length) * Math.PI * 2;
+                    const r = 250 + Math.random() * 100;
+                    node.x = Math.cos(angle) * r;
+                    node.y = Math.sin(angle) * r;
+                    node.vx = 0;
+                    node.vy = 0;
+                }
+            });
+
+            // Close inspector if selected node is now hidden
+            if (activeNode && !activeNodeIds.has(activeNode.id)) {
+                activeNode = null;
+                document.getElementById("right-sidebar").classList.add("hidden");
+            }
+        }
+
+        // Panning, Zooming, and Dragging interactions
+        canvas.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            const zoomSpeed = 0.12;
+            const factor = e.deltaY < 0 ? (1 + zoomSpeed) : (1 - zoomSpeed);
+            
+            // Calculate screen coordinates relative to canvas center
+            const mouseCanvasX = e.clientX - canvas.width / 2;
+            const mouseCanvasY = e.clientY - canvas.height / 2;
+
+            // Anchor scale changes onto mouse pointer
+            targetOffsetX = mouseCanvasX - (mouseCanvasX - targetOffsetX) * factor;
+            targetOffsetY = mouseCanvasY - (mouseCanvasY - targetOffsetY) * factor;
+            targetScale = Math.max(0.1, Math.min(targetScale * factor, 6.0));
+        });
+
+        canvas.addEventListener("mousedown", (e) => {
+            isMouseDown = true;
+            startX = e.clientX;
+            startY = e.clientY;
+
+            // Map mouse coordinates to coordinate space of physics nodes
+            const mouseGraphX = (e.clientX - canvas.width / 2 - offsetX) / scale;
+            const mouseGraphY = (e.clientY - canvas.height / 2 - offsetY) / scale;
+
+            // Detect Node Hover
+            let clickedNode = null;
+            for (const node of activeNodes) {
+                const dx = node.x - mouseGraphX;
+                const dy = node.y - mouseGraphY;
+                if (dx * dx + dy * dy < (node.radius * 1.5) * (node.radius * 1.5)) {
+                    clickedNode = node;
+                    break;
+                }
+            }
+
+            if (clickedNode) {
+                dragNode = clickedNode;
+                activeNode = clickedNode;
+                showNodeDetails(activeNode);
+            } else {
+                isPanning = true;
+            }
+        });
+
+        canvas.addEventListener("mousemove", (e) => {
+            const mouseGraphX = (e.clientX - canvas.width / 2 - offsetX) / scale;
+            const mouseGraphY = (e.clientY - canvas.height / 2 - offsetY) / scale;
+
+            if (dragNode) {
+                dragNode.x = mouseGraphX;
+                dragNode.y = mouseGraphY;
+                dragNode.vx = 0;
+                dragNode.vy = 0;
+                return;
+            }
+
+            if (isPanning) {
+                targetOffsetX += e.clientX - startX;
+                targetOffsetY += e.clientY - startY;
+                startX = e.clientX;
+                startY = e.clientY;
+                return;
+            }
+
+            // Find Hovered Node
+            hoveredNode = null;
+            for (const node of activeNodes) {
+                const dx = node.x - mouseGraphX;
+                const dy = node.y - mouseGraphY;
+                if (dx * dx + dy * dy < (node.radius * 1.5) * (node.radius * 1.5)) {
+                    hoveredNode = node;
+                    break;
+                }
+            }
+        });
+
+        window.addEventListener("mouseup", () => {
+            isMouseDown = false;
+            isPanning = false;
+            dragNode = null;
+        });
+
+        // Inspector UI controller
+        function showNodeDetails(node) {
+            const sidebar = document.getElementById("right-sidebar");
+            sidebar.classList.remove("hidden");
+
+            const badge = document.getElementById("inspector-badge");
+            badge.textContent = node.type;
+            badge.style.background = getTypeColor(node.type);
+            badge.style.color = '#0b0f19';
+
+            document.getElementById("inspector-name").textContent = node.name;
+            document.getElementById("inspector-path").textContent = node.path;
+
+            // Render lists of connected nodes
+            const imports = outgoingLinks.get(node.id) || [];
+            const importedBy = incomingLinks.get(node.id) || [];
+
+            document.getElementById("inspector-imports").textContent = imports.length;
+            document.getElementById("inspector-imported-by").textContent = importedBy.length;
+
+            const importsList = document.getElementById("inspector-imports-list");
+            importsList.innerHTML = "";
+            imports.forEach(targetId => {
+                const targetNode = rawData.nodes.find(n => n.id === targetId);
+                if (targetNode) {
+                    const li = document.createElement("li");
+                    li.className = "dep-link";
+                    li.innerHTML = `
+                        <span>${targetNode.name}</span>
+                        <span class="dep-link-dir">➔</span>
+                    `;
+                    li.addEventListener("click", () => focusAndPanToNode(targetId));
+                    importsList.appendChild(li);
+                }
+            });
+
+            const importedList = document.getElementById("inspector-imported-list");
+            importedList.innerHTML = "";
+            importedBy.forEach(sourceId => {
+                const sourceNode = rawData.nodes.find(n => n.id === sourceId);
+                if (sourceNode) {
+                    const li = document.createElement("li");
+                    li.className = "dep-link";
+                    li.innerHTML = `
+                        <span>${sourceNode.name}</span>
+                        <span class="dep-link-dir">➔</span>
+                    `;
+                    li.addEventListener("click", () => focusAndPanToNode(sourceId));
+                    importedList.appendChild(li);
+                }
+            });
+        }
+
+        // Zoom & Focus camera view onto a target node
+        function focusAndPanToNode(nodeId) {
+            const node = activeNodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            activeNode = node;
+            showNodeDetails(node);
+
+            // Center target onto coordinate space of view
+            targetScale = 1.8;
+            targetOffsetX = -node.x * targetScale;
+            targetOffsetY = -node.y * targetScale;
+        }
+
+        // Toggle Control Buttons listeners
+        const physicsBtn = document.getElementById("btn-physics");
+        physicsBtn.addEventListener("click", () => {
+            runPhysics = !runPhysics;
+            physicsBtn.classList.toggle("active", runPhysics);
+            physicsBtn.textContent = runPhysics ? "Physics On" : "Physics Off";
+        });
+
+        document.getElementById("btn-reset").addEventListener("click", () => {
+            updateActiveGraph(true);
+        });
+
+        document.getElementById("btn-fit").addEventListener("click", () => {
+            targetScale = 1.0;
+            targetOffsetX = canvas.width / 2;
+            targetOffsetY = canvas.height / 2;
+        });
+
+        // Autocomplete search feature
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.toLowerCase().trim();
+            if (!query) {
+                suggestionsBox.style.display = "none";
+                return;
+            }
+
+            const matches = activeNodes.filter(n => n.name.toLowerCase().includes(query) || n.id.toLowerCase().includes(query));
+            suggestionsBox.innerHTML = "";
+
+            if (matches.length > 0) {
+                suggestionsBox.style.display = "block";
+                matches.slice(0, 10).forEach(node => {
+                    const item = document.createElement("div");
+                    item.className = "suggestion-item";
+                    item.innerHTML = `
+                        <span>${node.name}</span>
+                        <span class="suggestion-type">${node.type}</span>
+                    `;
+                    item.addEventListener("click", () => {
+                        focusAndPanToNode(node.id);
+                        searchInput.value = node.name;
+                        suggestionsBox.style.display = "none";
+                    });
+                    suggestionsBox.appendChild(item);
+                });
+            } else {
+                suggestionsBox.style.display = "none";
+            }
+        });
+
+        // Hide search suggestion box when clicking outside
+        window.addEventListener("click", (e) => {
+            if (!e.target.closest(".search-container")) {
+                suggestionsBox.style.display = "none";
+            }
+        });
+
+        // Flow Pulses (Visualizing data transfers along nodes)
+        let pulses = [];
+        function triggerFlowPulses() {
+            if (activeLinks.length === 0) return;
+            // Generate a pulse on a random set of connections
+            const count = Math.min(activeLinks.length, 15);
+            for (let i = 0; i < count; i++) {
+                const idx = Math.floor(Math.random() * activeLinks.length);
+                pulses.push({
+                    link: activeLinks[idx],
+                    progress: 0,
+                    speed: 0.008 + Math.random() * 0.015,
+                    size: 2.5 + Math.random() * 3
+                });
+            }
+        }
+
+        // Main Physics Engine Update
+        function updatePhysics() {
+            if (!runPhysics || activeNodes.length === 0) return;
+
+            const nodeRepulsionRadius = 250;
+            const linkRestLength = 100;
+            const springCoeff = 0.012;
+            const repulsionCoeff = 1.2;
+            const centerGravityCoeff = 0.003;
+
+            // 1. Repel nodes from each other (Coulomb Force)
+            for (let i = 0; i < activeNodes.length; i++) {
+                const n1 = activeNodes[i];
+                for (let j = i + 1; j < activeNodes.length; j++) {
+                    const n2 = activeNodes[j];
+                    const dx = n2.x - n1.x;
+                    const dy = n2.y - n1.y;
+                    const distSq = dx * dx + dy * dy + 0.1;
+                    const dist = Math.sqrt(distSq);
+
+                    if (dist < nodeRepulsionRadius) {
+                        const force = (repulsionCoeff * (n1.mass * n2.mass)) / distSq;
+                        const fx = (dx / dist) * force;
+                        const fy = (dy / dist) * force;
+
+                        if (n1 !== dragNode) {
+                            n1.vx -= fx;
+                            n1.vy -= fy;
+                        }
+                        if (n2 !== dragNode) {
+                            n2.vx += fx;
+                            n2.vy += fy;
+                        }
+                    }
+                }
+            }
+
+            // 2. Attract connected nodes (Spring Force)
+            activeLinks.forEach(link => {
+                const n1 = activeNodes.find(n => n.id === link.source);
+                const n2 = activeNodes.find(n => n.id === link.target);
+                if (!n1 || !n2) return;
+
+                const dx = n2.x - n1.x;
+                const dy = n2.y - n1.y;
+                const dist = Math.sqrt(dx * dx + dy * dy) + 0.1;
+
+                const force = (dist - linkRestLength) * springCoeff;
+                const fx = (dx / dist) * force;
+                const fy = (dy / dist) * force;
+
+                if (n1 !== dragNode) {
+                    n1.vx += fx;
+                    n1.vy += fy;
+                }
+                if (n2 !== dragNode) {
+                    n2.vx -= fx;
+                    n2.vy -= fy;
+                }
+            });
+
+            // 3. Keep graph centered on screen (Gravity Force)
+            activeNodes.forEach(node => {
+                if (node === dragNode) return;
+
+                node.vx += -node.x * centerGravityCoeff;
+                node.vy += -node.y * centerGravityCoeff;
+
+                // Apply damping / drag friction
+                node.vx *= 0.82;
+                node.vy *= 0.82;
+
+                // Step position
+                node.x += node.vx;
+                node.y += node.vy;
+            });
+        }
+
+        // Render Canvas Frame
+        function draw() {
+            // Smooth Camera Interpolation
+            if (smoothView) {
+                scale += (targetScale - scale) * 0.1;
+                offsetX += (targetOffsetX - offsetX) * 0.1;
+                offsetY += (targetOffsetY - offsetY) * 0.1;
+            } else {
+                scale = targetScale;
+                offsetX = targetOffsetX;
+                offsetY = targetOffsetY;
+            }
+
+            // Clear Scene
+            ctx.fillStyle = "#090d16";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Background Grid
+            ctx.save();
+            ctx.translate(canvas.width / 2 + offsetX, canvas.height / 2 + offsetY);
+            ctx.scale(scale, scale);
+
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.015)";
+            ctx.lineWidth = 1 / scale;
+            const gridSize = 50;
+            const minX = (-canvas.width/2 - offsetX) / scale;
+            const maxX = (canvas.width/2 - offsetX) / scale;
+            const minY = (-canvas.height/2 - offsetY) / scale;
+            const maxY = (canvas.height/2 - offsetY) / scale;
+
+            for (let x = Math.floor(minX / gridSize) * gridSize; x < maxX; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, minY);
+                ctx.lineTo(x, maxY);
+                ctx.stroke();
+            }
+            for (let y = Math.floor(minY / gridSize) * gridSize; y < maxY; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(minX, y);
+                ctx.lineTo(maxX, y);
+                ctx.stroke();
+            }
+
+            // Setup Highlight States
+            const selectedNodeId = activeNode ? activeNode.id : null;
+            const hoveredNodeId = hoveredNode ? hoveredNode.id : null;
+            const highlightTarget = hoveredNodeId || selectedNodeId;
+
+            let highlightedConnections = new Set();
+            if (highlightTarget) {
+                highlightedConnections.add(highlightTarget);
+                activeLinks.forEach(l => {
+                    if (l.source === highlightTarget) highlightedConnections.add(l.target);
+                    if (l.target === highlightTarget) highlightedConnections.add(l.source);
+                });
+            }
+
+            // 1. Draw Links
+            activeLinks.forEach(link => {
+                const n1 = activeNodes.find(n => n.id === link.source);
+                const n2 = activeNodes.find(n => n.id === link.target);
+                if (!n1 || !n2) return;
+
+                const isHighlighted = highlightTarget && (link.source === highlightTarget || link.target === highlightTarget);
+                const isFaded = highlightTarget && !isHighlighted;
+
+                ctx.beginPath();
+                ctx.moveTo(n1.x, n1.y);
+                ctx.lineTo(n2.x, n2.y);
+
+                if (isHighlighted) {
+                    ctx.strokeStyle = "rgba(56, 189, 248, 0.5)";
+                    ctx.lineWidth = 2.5 / scale;
+                } else if (isFaded) {
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.015)";
+                    ctx.lineWidth = 1 / scale;
+                } else {
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+                    ctx.lineWidth = 1.2 / scale;
+                }
+                ctx.stroke();
+            });
+
+            // 2. Draw flowing particles
+            pulses = pulses.filter(p => p.progress < 1.0);
+            pulses.forEach(p => {
+                const n1 = activeNodes.find(n => n.id === p.link.source);
+                const n2 = activeNodes.find(n => n.id === p.link.target);
+                if (!n1 || !n2) return;
+
+                p.progress += p.speed;
+                const px = n1.x + (n2.x - n1.x) * p.progress;
+                const py = n1.y + (n2.y - n1.y) * p.progress;
+
+                const isFaded = highlightTarget && !(p.link.source === highlightTarget || p.link.target === highlightTarget);
+                if (isFaded) return;
+
+                ctx.shadowColor = "#38bdf8";
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = "#e0f2fe";
+                ctx.beginPath();
+                ctx.arc(px, py, p.size / scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0; // Reset
+            });
+
+            // 3. Draw Nodes
+            activeNodes.forEach(node => {
+                const isHovered = hoveredNode === node;
+                const isActive = activeNode === node;
+                const isFaded = highlightTarget && !highlightedConnections.has(node.id);
+                const color = getTypeColor(node.type);
+
+                ctx.save();
+                ctx.globalAlpha = isFaded ? 0.15 : 1.0;
+
+                // Outer Glowing Aura
+                ctx.shadowColor = color;
+                ctx.shadowBlur = isActive ? 18 : (isHovered ? 12 : 4);
+                ctx.fillStyle = color;
+
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Inner circle
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = "#0b0f19";
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, node.radius - 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Small center core
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Render text label for larger/focused nodes
+                const isImportant = (degreeMap.get(node.id) || 0) > 3 || node.isExternal === false;
+                if (isHovered || isActive || (scale > 0.6 && isImportant)) {
+                    ctx.fillStyle = isHovered || isActive ? "#f8fafc" : "#94a3b8";
+                    ctx.font = isHovered || isActive ? `600 ${12 / scale + 2}px Outfit` : `${11 / scale}px Outfit`;
+                    ctx.textAlign = "center";
+                    ctx.fillText(node.name, node.x, node.y - node.radius - (6 / scale));
+                }
+
+                ctx.restore();
+            });
+
+            ctx.restore();
+        }
+
+        // Main frame ticker loop
+        function tick() {
+            updatePhysics();
+            draw();
+            requestAnimationFrame(tick);
+        }
+
+        tick();
+    </script>
+</body>
+</html>
