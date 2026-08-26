@@ -1,0 +1,4075 @@
+{
+  "nodes": [
+    {
+      "id": "scripts/compress.js",
+      "name": "compress.js",
+      "type": "Core / Engine",
+      "path": "scripts/compress.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/data/achievements.js",
+      "name": "achievements.js",
+      "type": "Data / Config",
+      "path": "sources/data/achievements.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/data/career.js",
+      "name": "career.js",
+      "type": "Data / Config",
+      "path": "sources/data/career.js",
+      "size": 12,
+      "isExternal": false
+    },
+    {
+      "id": "sources/data/consoleLog.js",
+      "name": "consoleLog.js",
+      "type": "Data / Config",
+      "path": "sources/data/consoleLog.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/data/countries.js",
+      "name": "countries.js",
+      "type": "Data / Config",
+      "path": "sources/data/countries.js",
+      "size": 12,
+      "isExternal": false
+    },
+    {
+      "id": "sources/data/lab.js",
+      "name": "lab.js",
+      "type": "Data / Config",
+      "path": "sources/data/lab.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/data/projects.js",
+      "name": "projects.js",
+      "type": "Data / Config",
+      "path": "sources/data/projects.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/data/social.js",
+      "name": "social.js",
+      "type": "Data / Config",
+      "path": "sources/data/social.js",
+      "size": 12,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Achievements.js",
+      "name": "Achievements.js",
+      "type": "Game",
+      "path": "sources/Game/Achievements.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Audio.js",
+      "name": "Audio.js",
+      "type": "Game",
+      "path": "sources/Game/Audio.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/BlackFriday/BlackFriday.js",
+      "name": "BlackFriday.js",
+      "type": "BlackFriday",
+      "path": "sources/Game/BlackFriday/BlackFriday.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/BlackFriday/FragmentObject.js",
+      "name": "FragmentObject.js",
+      "type": "BlackFriday",
+      "path": "sources/Game/BlackFriday/FragmentObject.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/ClosingManager.js",
+      "name": "ClosingManager.js",
+      "type": "Game",
+      "path": "sources/Game/ClosingManager.js",
+      "size": 26,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Cycles/Cycles.js",
+      "name": "Cycles.js",
+      "type": "Cycles",
+      "path": "sources/Game/Cycles/Cycles.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Cycles/DayCycles.js",
+      "name": "DayCycles.js",
+      "type": "Cycles",
+      "path": "sources/Game/Cycles/DayCycles.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Cycles/YearCycles.js",
+      "name": "YearCycles.js",
+      "type": "Cycles",
+      "path": "sources/Game/Cycles/YearCycles.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Debug.js",
+      "name": "Debug.js",
+      "type": "Game",
+      "path": "sources/Game/Debug.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Easter.js",
+      "name": "Easter.js",
+      "type": "Game",
+      "path": "sources/Game/Easter.js",
+      "size": 12,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Events.js",
+      "name": "Events.js",
+      "type": "Game",
+      "path": "sources/Game/Events.js",
+      "size": 50,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Explosions.js",
+      "name": "Explosions.js",
+      "type": "Game",
+      "path": "sources/Game/Explosions.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Fog.js",
+      "name": "Fog.js",
+      "type": "Game",
+      "path": "sources/Game/Fog.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Game.js",
+      "name": "Game.js",
+      "type": "Game",
+      "path": "sources/Game/Game.js",
+      "size": 50,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Geometries/LineGeometry.js",
+      "name": "LineGeometry.js",
+      "type": "Geometries",
+      "path": "sources/Game/Geometries/LineGeometry.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Geometries/PortalSlabsGeometry.js",
+      "name": "PortalSlabsGeometry.js",
+      "type": "Geometries",
+      "path": "sources/Game/Geometries/PortalSlabsGeometry.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Geometries/WindLineGeometry.js",
+      "name": "WindLineGeometry.js",
+      "type": "Geometries",
+      "path": "sources/Game/Geometries/WindLineGeometry.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/InputFlag.js",
+      "name": "InputFlag.js",
+      "type": "Game",
+      "path": "sources/Game/InputFlag.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Inputs/Gamepad.js",
+      "name": "Gamepad.js",
+      "type": "Input Control",
+      "path": "sources/Game/Inputs/Gamepad.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Inputs/Inputs.js",
+      "name": "Inputs.js",
+      "type": "Input Control",
+      "path": "sources/Game/Inputs/Inputs.js",
+      "size": 50,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Inputs/InteractiveButtons.js",
+      "name": "InteractiveButtons.js",
+      "type": "Input Control",
+      "path": "sources/Game/Inputs/InteractiveButtons.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Inputs/Keyboard.js",
+      "name": "Keyboard.js",
+      "type": "Input Control",
+      "path": "sources/Game/Inputs/Keyboard.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Inputs/Nipple.js",
+      "name": "Nipple.js",
+      "type": "Input Control",
+      "path": "sources/Game/Inputs/Nipple.js",
+      "size": 28,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Inputs/Pointer.js",
+      "name": "Pointer.js",
+      "type": "Input Control",
+      "path": "sources/Game/Inputs/Pointer.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Inputs/Wheel.js",
+      "name": "Wheel.js",
+      "type": "Input Control",
+      "path": "sources/Game/Inputs/Wheel.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/InstancedGroup.js",
+      "name": "InstancedGroup.js",
+      "type": "Game",
+      "path": "sources/Game/InstancedGroup.js",
+      "size": 32,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/InteractivePoints.js",
+      "name": "InteractivePoints.js",
+      "type": "Game",
+      "path": "sources/Game/InteractivePoints.js",
+      "size": 44,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/KonamiCode.js",
+      "name": "KonamiCode.js",
+      "type": "Game",
+      "path": "sources/Game/KonamiCode.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Ligthing.js",
+      "name": "Ligthing.js",
+      "type": "Game",
+      "path": "sources/Game/Ligthing.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Map.js",
+      "name": "Map.js",
+      "type": "Game",
+      "path": "sources/Game/Map.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "name": "MeshDefaultMaterial.js",
+      "type": "Materials",
+      "path": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "size": 50,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Materials/MeshGridMaterial.js",
+      "name": "MeshGridMaterial.js",
+      "type": "Materials",
+      "path": "sources/Game/Materials/MeshGridMaterial.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Materials.js",
+      "name": "Materials.js",
+      "type": "Game",
+      "path": "sources/Game/Materials.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Menu.js",
+      "name": "Menu.js",
+      "type": "Game",
+      "path": "sources/Game/Menu.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Modals.js",
+      "name": "Modals.js",
+      "type": "Game",
+      "path": "sources/Game/Modals.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Monitoring.js",
+      "name": "Monitoring.js",
+      "type": "Game",
+      "path": "sources/Game/Monitoring.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Noises.js",
+      "name": "Noises.js",
+      "type": "Game",
+      "path": "sources/Game/Noises.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Notifications.js",
+      "name": "Notifications.js",
+      "type": "Game",
+      "path": "sources/Game/Notifications.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Objects.js",
+      "name": "Objects.js",
+      "type": "Game",
+      "path": "sources/Game/Objects.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Options.js",
+      "name": "Options.js",
+      "type": "Game",
+      "path": "sources/Game/Options.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Overlay.js",
+      "name": "Overlay.js",
+      "type": "Game",
+      "path": "sources/Game/Overlay.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Passes/cheapDOF.js",
+      "name": "cheapDOF.js",
+      "type": "Passes",
+      "path": "sources/Game/Passes/cheapDOF.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Physics/Physics.js",
+      "name": "Physics.js",
+      "type": "Physics",
+      "path": "sources/Game/Physics/Physics.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Physics/PhysicsVehicle.js",
+      "name": "PhysicsVehicle.js",
+      "type": "Physics",
+      "path": "sources/Game/Physics/PhysicsVehicle.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Physics/PhysicsWireframe.js",
+      "name": "PhysicsWireframe.js",
+      "type": "Physics",
+      "path": "sources/Game/Physics/PhysicsWireframe.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Player.js",
+      "name": "Player.js",
+      "type": "Game",
+      "path": "sources/Game/Player.js",
+      "size": 26,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/PreRenderer.js",
+      "name": "PreRenderer.js",
+      "type": "Game",
+      "path": "sources/Game/PreRenderer.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Quality.js",
+      "name": "Quality.js",
+      "type": "Game",
+      "path": "sources/Game/Quality.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/RayCursor.js",
+      "name": "RayCursor.js",
+      "type": "Game",
+      "path": "sources/Game/RayCursor.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/References.js",
+      "name": "References.js",
+      "type": "Game",
+      "path": "sources/Game/References.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Rendering.js",
+      "name": "Rendering.js",
+      "type": "Game",
+      "path": "sources/Game/Rendering.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/ResourcesLoader.js",
+      "name": "ResourcesLoader.js",
+      "type": "Game",
+      "path": "sources/Game/ResourcesLoader.js",
+      "size": 22,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Respawns.js",
+      "name": "Respawns.js",
+      "type": "Game",
+      "path": "sources/Game/Respawns.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Reveal.js",
+      "name": "Reveal.js",
+      "type": "Game",
+      "path": "sources/Game/Reveal.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Server.js",
+      "name": "Server.js",
+      "type": "Game",
+      "path": "sources/Game/Server.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Tabs.js",
+      "name": "Tabs.js",
+      "type": "Game",
+      "path": "sources/Game/Tabs.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Terrain.js",
+      "name": "Terrain.js",
+      "type": "Game",
+      "path": "sources/Game/Terrain.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/TextCanvas.js",
+      "name": "TextCanvas.js",
+      "type": "Game",
+      "path": "sources/Game/TextCanvas.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Ticker.js",
+      "name": "Ticker.js",
+      "type": "Game",
+      "path": "sources/Game/Ticker.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Time.js",
+      "name": "Time.js",
+      "type": "Game",
+      "path": "sources/Game/Time.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Title.js",
+      "name": "Title.js",
+      "type": "Game",
+      "path": "sources/Game/Title.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Tornado.js",
+      "name": "Tornado.js",
+      "type": "Game",
+      "path": "sources/Game/Tornado.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Tracks.js",
+      "name": "Tracks.js",
+      "type": "Game",
+      "path": "sources/Game/Tracks.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Trails.js",
+      "name": "Trails.js",
+      "type": "Game",
+      "path": "sources/Game/Trails.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/utilities/maths.js",
+      "name": "maths.js",
+      "type": "utilities",
+      "path": "sources/Game/utilities/maths.js",
+      "size": 50,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/utilities/ObservableMap.js",
+      "name": "ObservableMap.js",
+      "type": "utilities",
+      "path": "sources/Game/utilities/ObservableMap.js",
+      "size": 10,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/utilities/ObservableSet.js",
+      "name": "ObservableSet.js",
+      "type": "utilities",
+      "path": "sources/Game/utilities/ObservableSet.js",
+      "size": 12,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/utilities/time.js",
+      "name": "time.js",
+      "type": "utilities",
+      "path": "sources/Game/utilities/time.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/View.js",
+      "name": "View.js",
+      "type": "Game",
+      "path": "sources/Game/View.js",
+      "size": 36,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Viewport.js",
+      "name": "Viewport.js",
+      "type": "Game",
+      "path": "sources/Game/Viewport.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Water.js",
+      "name": "Water.js",
+      "type": "Game",
+      "path": "sources/Game/Water.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Weather.js",
+      "name": "Weather.js",
+      "type": "Game",
+      "path": "sources/Game/Weather.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Wind.js",
+      "name": "Wind.js",
+      "type": "Game",
+      "path": "sources/Game/Wind.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/AchievementsArea.js",
+      "name": "AchievementsArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/AchievementsArea.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/AltarArea.js",
+      "name": "AltarArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/AltarArea.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/Area.js",
+      "name": "Area.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/Area.js",
+      "size": 48,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/Areas.js",
+      "name": "Areas.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/Areas.js",
+      "size": 42,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "name": "BehindTheSceneArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/BowlingArea.js",
+      "name": "BowlingArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/BowlingArea.js",
+      "size": 28,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/CareerArea.js",
+      "name": "CareerArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/CareerArea.js",
+      "size": 30,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/CircuitArea.js",
+      "name": "CircuitArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/CircuitArea.js",
+      "size": 40,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/CookieArea.js",
+      "name": "CookieArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/CookieArea.js",
+      "size": 30,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/EasterArea.js",
+      "name": "EasterArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/EasterArea.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/LabArea.js",
+      "name": "LabArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/LabArea.js",
+      "size": 36,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/LandingArea.js",
+      "name": "LandingArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/LandingArea.js",
+      "size": 30,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/ProjectsArea.js",
+      "name": "ProjectsArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/ProjectsArea.js",
+      "size": 34,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/SocialArea.js",
+      "name": "SocialArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/SocialArea.js",
+      "size": 26,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/TimeMachineArea.js",
+      "name": "TimeMachineArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/TimeMachineArea.js",
+      "size": 22,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Areas/ToiletArea.js",
+      "name": "ToiletArea.js",
+      "type": "World Area",
+      "path": "sources/Game/World/Areas/ToiletArea.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Benches.js",
+      "name": "Benches.js",
+      "type": "World",
+      "path": "sources/Game/World/Benches.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Bricks.js",
+      "name": "Bricks.js",
+      "type": "World",
+      "path": "sources/Game/World/Bricks.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Bubble.js",
+      "name": "Bubble.js",
+      "type": "World",
+      "path": "sources/Game/World/Bubble.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Bushes.js",
+      "name": "Bushes.js",
+      "type": "World",
+      "path": "sources/Game/World/Bushes.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Confetti.js",
+      "name": "Confetti.js",
+      "type": "World",
+      "path": "sources/Game/World/Confetti.js",
+      "size": 22,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/ExplosiveCrates.js",
+      "name": "ExplosiveCrates.js",
+      "type": "World",
+      "path": "sources/Game/World/ExplosiveCrates.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Fences.js",
+      "name": "Fences.js",
+      "type": "World",
+      "path": "sources/Game/World/Fences.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Fireballs.js",
+      "name": "Fireballs.js",
+      "type": "World",
+      "path": "sources/Game/World/Fireballs.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Floor.js",
+      "name": "Floor.js",
+      "type": "World",
+      "path": "sources/Game/World/Floor.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Flowers.js",
+      "name": "Flowers.js",
+      "type": "World",
+      "path": "sources/Game/World/Flowers.js",
+      "size": 26,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Foliage.js",
+      "name": "Foliage.js",
+      "type": "World",
+      "path": "sources/Game/World/Foliage.js",
+      "size": 28,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Grass.js",
+      "name": "Grass.js",
+      "type": "World",
+      "path": "sources/Game/World/Grass.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Grid.js",
+      "name": "Grid.js",
+      "type": "World",
+      "path": "sources/Game/World/Grid.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Intro.js",
+      "name": "Intro.js",
+      "type": "World",
+      "path": "sources/Game/World/Intro.js",
+      "size": 22,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Lanterns.js",
+      "name": "Lanterns.js",
+      "type": "World",
+      "path": "sources/Game/World/Lanterns.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Leaves.js",
+      "name": "Leaves.js",
+      "type": "World",
+      "path": "sources/Game/World/Leaves.js",
+      "size": 24,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Lightnings.js",
+      "name": "Lightnings.js",
+      "type": "World",
+      "path": "sources/Game/World/Lightnings.js",
+      "size": 26,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/PoleLights.js",
+      "name": "PoleLights.js",
+      "type": "World",
+      "path": "sources/Game/World/PoleLights.js",
+      "size": 22,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/RainLines.js",
+      "name": "RainLines.js",
+      "type": "World",
+      "path": "sources/Game/World/RainLines.js",
+      "size": 22,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Scenery.js",
+      "name": "Scenery.js",
+      "type": "World",
+      "path": "sources/Game/World/Scenery.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Snow.js",
+      "name": "Snow.js",
+      "type": "World",
+      "path": "sources/Game/World/Snow.js",
+      "size": 22,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Trees.js",
+      "name": "Trees.js",
+      "type": "World",
+      "path": "sources/Game/World/Trees.js",
+      "size": 20,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/VisualTornado.js",
+      "name": "VisualTornado.js",
+      "type": "World",
+      "path": "sources/Game/World/VisualTornado.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/VisualVehicle.js",
+      "name": "VisualVehicle.js",
+      "type": "World",
+      "path": "sources/Game/World/VisualVehicle.js",
+      "size": 32,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/WaterSurface.js",
+      "name": "WaterSurface.js",
+      "type": "World",
+      "path": "sources/Game/World/WaterSurface.js",
+      "size": 26,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/Whispers.js",
+      "name": "Whispers.js",
+      "type": "World",
+      "path": "sources/Game/World/Whispers.js",
+      "size": 28,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/WindLines.js",
+      "name": "WindLines.js",
+      "type": "World",
+      "path": "sources/Game/World/WindLines.js",
+      "size": 26,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/World/World.js",
+      "name": "World.js",
+      "type": "World",
+      "path": "sources/Game/World/World.js",
+      "size": 50,
+      "isExternal": false
+    },
+    {
+      "id": "sources/Game/Zones.js",
+      "name": "Zones.js",
+      "type": "Game",
+      "path": "sources/Game/Zones.js",
+      "size": 18,
+      "isExternal": false
+    },
+    {
+      "id": "sources/index.js",
+      "name": "index.js",
+      "type": "Core / Engine",
+      "path": "sources/index.js",
+      "size": 16,
+      "isExternal": false
+    },
+    {
+      "id": "sources/threejs-override.js",
+      "name": "threejs-override.js",
+      "type": "Core / Engine",
+      "path": "sources/threejs-override.js",
+      "size": 14,
+      "isExternal": false
+    },
+    {
+      "id": "vite.config.js",
+      "name": "vite.config.js",
+      "type": "Core / Engine",
+      "path": "vite.config.js",
+      "size": 22,
+      "isExternal": false
+    },
+    {
+      "id": "path",
+      "name": "path",
+      "type": "External Library",
+      "path": "npm:path",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "url",
+      "name": "url",
+      "type": "External Library",
+      "path": "npm:url",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "node:child_process",
+      "name": "node:child_process",
+      "type": "External Library",
+      "path": "npm:node:child_process",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "glob",
+      "name": "glob",
+      "type": "External Library",
+      "path": "npm:glob",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "sharp",
+      "name": "sharp",
+      "type": "External Library",
+      "path": "npm:sharp",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "three",
+      "name": "three",
+      "type": "External Library",
+      "path": "npm:three",
+      "size": 50,
+      "isExternal": true
+    },
+    {
+      "id": "howler",
+      "name": "howler",
+      "type": "External Library",
+      "path": "npm:howler",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "gsap",
+      "name": "gsap",
+      "type": "External Library",
+      "path": "npm:gsap",
+      "size": 50,
+      "isExternal": true
+    },
+    {
+      "id": "seedrandom",
+      "name": "seedrandom",
+      "type": "External Library",
+      "path": "npm:seedrandom",
+      "size": 28,
+      "isExternal": true
+    },
+    {
+      "id": "tweakpane",
+      "name": "tweakpane",
+      "type": "External Library",
+      "path": "npm:tweakpane",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "@tweakpane",
+      "name": "@tweakpane",
+      "type": "External Library",
+      "path": "npm:@tweakpane",
+      "size": 14,
+      "isExternal": true
+    },
+    {
+      "id": "@dimforge",
+      "name": "@dimforge",
+      "type": "External Library",
+      "path": "npm:@dimforge",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "normalize-wheel",
+      "name": "normalize-wheel",
+      "type": "External Library",
+      "path": "npm:normalize-wheel",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "stats-gl",
+      "name": "stats-gl",
+      "type": "External Library",
+      "path": "npm:stats-gl",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "msgpack-lite",
+      "name": "msgpack-lite",
+      "type": "External Library",
+      "path": "npm:msgpack-lite",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "uuid",
+      "name": "uuid",
+      "type": "External Library",
+      "path": "npm:uuid",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "camera-controls",
+      "name": "camera-controls",
+      "type": "External Library",
+      "path": "npm:camera-controls",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "emoji-regex",
+      "name": "emoji-regex",
+      "type": "External Library",
+      "path": "npm:emoji-regex",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "dotenv",
+      "name": "dotenv",
+      "type": "External Library",
+      "path": "npm:dotenv",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "vite-plugin-restart",
+      "name": "vite-plugin-restart",
+      "type": "External Library",
+      "path": "npm:vite-plugin-restart",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "vite-plugin-wasm",
+      "name": "vite-plugin-wasm",
+      "type": "External Library",
+      "path": "npm:vite-plugin-wasm",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "vite-plugin-top-level-await",
+      "name": "vite-plugin-top-level-await",
+      "type": "External Library",
+      "path": "npm:vite-plugin-top-level-await",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "@vitejs",
+      "name": "@vitejs",
+      "type": "External Library",
+      "path": "npm:@vitejs",
+      "size": 12,
+      "isExternal": true
+    },
+    {
+      "id": "vite-plugin-node-polyfills",
+      "name": "vite-plugin-node-polyfills",
+      "type": "External Library",
+      "path": "npm:vite-plugin-node-polyfills",
+      "size": 12,
+      "isExternal": true
+    }
+  ],
+  "links": [
+    {
+      "source": "scripts/compress.js",
+      "target": "path",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "scripts/compress.js",
+      "target": "url",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "scripts/compress.js",
+      "target": "node:child_process",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "scripts/compress.js",
+      "target": "glob",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "scripts/compress.js",
+      "target": "sharp",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/data/achievements.js",
+      "target": "sources/data/lab.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/data/achievements.js",
+      "target": "sources/data/projects.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/data/consoleLog.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Achievements.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Achievements.js",
+      "target": "sources/data/achievements.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Achievements.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Achievements.js",
+      "target": "sources/Game/utilities/time.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Achievements.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Achievements.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Audio.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Audio.js",
+      "target": "howler",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Audio.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Audio.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Audio.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Audio.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/BlackFriday/BlackFriday.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/BlackFriday/BlackFriday.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/BlackFriday/BlackFriday.js",
+      "target": "sources/Game/BlackFriday/FragmentObject.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/BlackFriday/FragmentObject.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/BlackFriday/FragmentObject.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/BlackFriday/FragmentObject.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/BlackFriday/FragmentObject.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ClosingManager.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ClosingManager.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ClosingManager.js",
+      "target": "sources/Game/Menu.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ClosingManager.js",
+      "target": "sources/Game/Modals.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ClosingManager.js",
+      "target": "sources/Game/World/Areas/CircuitArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ClosingManager.js",
+      "target": "sources/Game/World/Areas/LabArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ClosingManager.js",
+      "target": "sources/Game/World/Areas/ProjectsArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/Cycles.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/Cycles.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/Cycles.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/Cycles.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/Cycles.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/DayCycles.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/DayCycles.js",
+      "target": "sources/Game/Cycles/Cycles.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/YearCycles.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Cycles/YearCycles.js",
+      "target": "sources/Game/Cycles/Cycles.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Debug.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Debug.js",
+      "target": "tweakpane",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Debug.js",
+      "target": "@tweakpane",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Debug.js",
+      "target": "@tweakpane",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Easter.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Explosions.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Explosions.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Explosions.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Explosions.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Fog.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Fog.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Debug.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Physics/Physics.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Rendering.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/ResourcesLoader.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Ticker.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Time.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Player.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/View.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Viewport.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/World/World.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Tracks.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Monitoring.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Ligthing.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Materials.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Objects.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Fog.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Cycles/DayCycles.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Weather.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Noises.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Wind.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Terrain.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Explosions.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Cycles/YearCycles.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Server.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Modals.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Physics/PhysicsVehicle.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Physics/PhysicsWireframe.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Zones.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Overlay.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Tornado.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Respawns.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Audio.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/ClosingManager.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/RayCursor.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Water.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Reveal.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/KonamiCode.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Achievements.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Notifications.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Quality.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Menu.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Title.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/PreRenderer.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Options.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "sources/Game/Map.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Game.js",
+      "target": "@dimforge",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Geometries/LineGeometry.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Geometries/PortalSlabsGeometry.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Geometries/WindLineGeometry.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Geometries/WindLineGeometry.js",
+      "target": "sources/Game/Geometries/LineGeometry.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InputFlag.js",
+      "target": "sources/data/countries.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InputFlag.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Gamepad.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Gamepad.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/Inputs/Gamepad.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/Inputs/Pointer.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/Inputs/Keyboard.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/Inputs/InteractiveButtons.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/Inputs/Wheel.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/Inputs/Nipple.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Inputs.js",
+      "target": "sources/Game/utilities/ObservableSet.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/InteractiveButtons.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Keyboard.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Nipple.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Nipple.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Nipple.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Nipple.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Nipple.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Nipple.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Nipple.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Nipple.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Pointer.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Pointer.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Wheel.js",
+      "target": "normalize-wheel",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Inputs/Wheel.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InstancedGroup.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InstancedGroup.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InteractivePoints.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InteractivePoints.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InteractivePoints.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InteractivePoints.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/InteractivePoints.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/KonamiCode.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/KonamiCode.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/KonamiCode.js",
+      "target": "sources/Game/World/VisualVehicle.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Ligthing.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Ligthing.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Ligthing.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Map.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Map.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials/MeshGridMaterial.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials/MeshGridMaterial.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Materials.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Menu.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Menu.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Menu.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Menu.js",
+      "target": "sources/Game/Tabs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Menu.js",
+      "target": "sources/Game/World/Areas/CircuitArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Modals.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Modals.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Modals.js",
+      "target": "sources/Game/Tabs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Monitoring.js",
+      "target": "stats-gl",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Monitoring.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Noises.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Noises.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Noises.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Notifications.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Objects.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Options.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Overlay.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Overlay.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Overlay.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Overlay.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Passes/cheapDOF.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Passes/cheapDOF.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Passes/cheapDOF.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Passes/cheapDOF.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Physics/Physics.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Physics/Physics.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Physics/PhysicsVehicle.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Physics/PhysicsVehicle.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Physics/PhysicsVehicle.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Physics/PhysicsVehicle.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Physics/PhysicsWireframe.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Physics/PhysicsWireframe.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Player.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Player.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Player.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Player.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Player.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Player.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/PreRenderer.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/PreRenderer.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/PreRenderer.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Quality.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Quality.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/RayCursor.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/RayCursor.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Rendering.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Rendering.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Rendering.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Rendering.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Rendering.js",
+      "target": "sources/Game/Passes/cheapDOF.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Rendering.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ResourcesLoader.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ResourcesLoader.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ResourcesLoader.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ResourcesLoader.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/ResourcesLoader.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Respawns.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Respawns.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Reveal.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Reveal.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Reveal.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Reveal.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Server.js",
+      "target": "msgpack-lite",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Server.js",
+      "target": "uuid",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Server.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Server.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tabs.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Terrain.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Terrain.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Terrain.js",
+      "target": "sources/Game/Materials/MeshGridMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Terrain.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/TextCanvas.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Ticker.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Ticker.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Ticker.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Ticker.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Time.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Time.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Time.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Title.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tornado.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tornado.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tornado.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tornado.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tornado.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tornado.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tracks.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tracks.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Tracks.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Trails.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Trails.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Trails.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "camera-controls",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "sources/Game/Inputs/Pointer.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/View.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Viewport.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Water.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Water.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Weather.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Weather.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Weather.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Wind.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Wind.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Wind.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AchievementsArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AchievementsArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AchievementsArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AchievementsArea.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AchievementsArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AchievementsArea.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AltarArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AltarArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AltarArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AltarArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AltarArea.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/AltarArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Area.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Area.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Area.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Area.js",
+      "target": "sources/Game/References.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Area.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/AltarArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/CookieArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/LandingArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/ProjectsArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/LabArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/CareerArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/SocialArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/ToiletArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/BowlingArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/CircuitArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/AchievementsArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/TimeMachineArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/Areas.js",
+      "target": "sources/Game/World/Areas/EasterArea.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "target": "sources/Game/Geometries/PortalSlabsGeometry.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BehindTheSceneArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BowlingArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BowlingArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BowlingArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BowlingArea.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BowlingArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BowlingArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BowlingArea.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/BowlingArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CareerArea.js",
+      "target": "sources/data/career.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "sources/Game/Player.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "sources/Game/InputFlag.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CircuitArea.js",
+      "target": "sources/Game/utilities/time.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/CookieArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/EasterArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/EasterArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "sources/data/lab.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "sources/Game/TextCanvas.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LabArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/LandingArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "sources/data/projects.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "sources/Game/TextCanvas.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ProjectsArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/SocialArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/SocialArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/SocialArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/SocialArea.js",
+      "target": "sources/data/social.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/SocialArea.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/SocialArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/SocialArea.js",
+      "target": "sources/Game/View.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/TimeMachineArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/TimeMachineArea.js",
+      "target": "sources/Game/InteractivePoints.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/TimeMachineArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/TimeMachineArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/TimeMachineArea.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ToiletArea.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ToiletArea.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Areas/ToiletArea.js",
+      "target": "sources/Game/World/Areas/Area.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Benches.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Benches.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bricks.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bricks.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bubble.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bubble.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bubble.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bubble.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bushes.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bushes.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bushes.js",
+      "target": "sources/Game/World/Foliage.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Bushes.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Confetti.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Confetti.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Confetti.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Confetti.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Confetti.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/ExplosiveCrates.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/ExplosiveCrates.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/ExplosiveCrates.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/ExplosiveCrates.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Fences.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Fences.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Fireballs.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Fireballs.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Fireballs.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Fireballs.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Floor.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Floor.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Floor.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Floor.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Flowers.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Flowers.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Flowers.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Flowers.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Flowers.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Flowers.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Flowers.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Foliage.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Foliage.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Foliage.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Foliage.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Foliage.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Foliage.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Foliage.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grass.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grass.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grass.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grass.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grid.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grid.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grid.js",
+      "target": "sources/Game/Materials/MeshGridMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grid.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grid.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Grid.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Intro.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Intro.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Intro.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Intro.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Intro.js",
+      "target": "sources/Game/Inputs/Inputs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lanterns.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lanterns.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Leaves.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Leaves.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Leaves.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Leaves.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Leaves.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Leaves.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lightnings.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lightnings.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lightnings.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lightnings.js",
+      "target": "sources/Game/Geometries/LineGeometry.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lightnings.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lightnings.js",
+      "target": "seedrandom",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Lightnings.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/PoleLights.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/PoleLights.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/PoleLights.js",
+      "target": "sources/Game/InstancedGroup.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/PoleLights.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/PoleLights.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/RainLines.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/RainLines.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/RainLines.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/RainLines.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/RainLines.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Scenery.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Scenery.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Scenery.js",
+      "target": "sources/Game/References.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Scenery.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Snow.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Snow.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Snow.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Snow.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Snow.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Trees.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Trees.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Trees.js",
+      "target": "sources/Game/World/Foliage.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Trees.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualTornado.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualTornado.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualTornado.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "sources/Game/Tracks.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "sources/Game/Trails.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/VisualVehicle.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WaterSurface.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WaterSurface.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WaterSurface.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WaterSurface.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WaterSurface.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WaterSurface.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WaterSurface.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Whispers.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Whispers.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Whispers.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Whispers.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Whispers.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Whispers.js",
+      "target": "sources/Game/World/Bubble.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Whispers.js",
+      "target": "emoji-regex",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/Whispers.js",
+      "target": "sources/Game/InputFlag.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WindLines.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WindLines.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WindLines.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WindLines.js",
+      "target": "gsap",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WindLines.js",
+      "target": "sources/Game/Geometries/WindLineGeometry.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WindLines.js",
+      "target": "sources/Game/utilities/maths.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/WindLines.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Floor.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Grid.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Grass.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/WaterSurface.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Areas/Areas.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/WindLines.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Leaves.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Lightnings.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Snow.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Whispers.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/VisualVehicle.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/VisualTornado.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Flowers.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Bricks.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Trees.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Bushes.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/Materials/MeshDefaultMaterial.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Fireballs.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/ExplosiveCrates.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/RainLines.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Confetti.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Intro.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/PoleLights.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Lanterns.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Fences.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Benches.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/World/World.js",
+      "target": "sources/Game/World/Scenery.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Zones.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Zones.js",
+      "target": "sources/Game/Events.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/Game/Zones.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/index.js",
+      "target": "sources/threejs-override.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/index.js",
+      "target": "sources/Game/Game.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/index.js",
+      "target": "sources/data/consoleLog.js",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "sources/threejs-override.js",
+      "target": "three",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "vite.config.js",
+      "target": "dotenv",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "vite.config.js",
+      "target": "vite-plugin-restart",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "vite.config.js",
+      "target": "vite-plugin-wasm",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "vite.config.js",
+      "target": "vite-plugin-top-level-await",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "vite.config.js",
+      "target": "@vitejs",
+      "relationship_type": "javascript-import"
+    },
+    {
+      "source": "vite.config.js",
+      "target": "vite-plugin-node-polyfills",
+      "relationship_type": "javascript-import"
+    }
+  ]
+}
