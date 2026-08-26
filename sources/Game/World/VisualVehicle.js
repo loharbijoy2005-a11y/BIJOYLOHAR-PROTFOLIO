@@ -25,6 +25,7 @@ export class VisualVehicle
         this.setBoostTrails()
         this.setBoostAnimation()
         this.setScreenPosition()
+        this.setUnderglow()
         this.setPaints()
 
         this.tickCallback = () =>
@@ -124,6 +125,80 @@ export class VisualVehicle
 
         // Wheel
         this.game.materials.updateObject(this.parts.wheelContainer)
+    }
+
+    setUnderglow()
+    {
+        this.underglow = {}
+        
+        // Underglow colors matching the rewards/paints
+        this.underglow.colors = {
+            red: '#ff0000',
+            orange: '#ff5500',
+            white: '#ffffff',
+            black: '#00ffcc', // Cyberpunk cyan for black car
+            flames: '#ff9c20', // Warm light orange
+            abyssal: '#6053ff'  // Abyssal deep violet-blue
+        }
+
+        // TSL Uniforms for WebGPU node material
+        this.underglow.colorUniform = uniform(color(this.underglow.colors.red))
+        this.underglow.intensityUniform = uniform(1.5)
+
+        // Rectangular plane representing the vehicle's ground shadow/glow area
+        this.underglow.geometry = new THREE.PlaneGeometry(1.6, 2.4)
+
+        // WebGPU Material with custom TSL Node shader
+        this.underglow.material = new THREE.MeshBasicMaterial({
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            side: THREE.DoubleSide
+        })
+
+        this.underglow.material.outputNode = Fn(() =>
+        {
+            const u = uv().toVar()
+            
+            // Normalized coordinate distance from UV center
+            const dx = u.x.sub(0.5).abs().mul(2.0).toVar()
+            const dy = u.y.sub(0.5).abs().mul(2.0).toVar()
+            
+            // Rounded rectangular distance estimation
+            const dist = dx.pow(4).add(dy.pow(4)).pow(0.25).toVar()
+            
+            // Soft fading glow factor
+            const alpha = dist.remapClamp(0.2, 0.95, 1.0, 0.0).pow(1.5)
+            
+            const finalColor = this.underglow.colorUniform.mul(this.underglow.intensityUniform).toVar()
+            
+            // Apply reveal discard logic
+            finalColor.assign(MeshDefaultMaterial.revealDiscardNodeBuilder(this.game, finalColor))
+            
+            return vec4(finalColor, alpha)
+        })()
+
+        this.underglow.mesh = new THREE.Mesh(this.underglow.geometry, this.underglow.material)
+        this.underglow.mesh.rotation.x = - Math.PI * 0.5
+        
+        // Positioned slightly above the wheel bottoms, attached to chassis
+        this.underglow.mesh.position.set(0, -0.32, 0)
+        
+        this.parts.chassis.add(this.underglow.mesh)
+
+        this.underglow.updateColor = (paintName) =>
+        {
+            const colorHex = this.underglow.colors[paintName] || this.underglow.colors.red
+            const targetColor = new THREE.Color(colorHex)
+            
+            gsap.to(this.underglow.colorUniform.value, {
+                r: targetColor.r,
+                g: targetColor.g,
+                b: targetColor.b,
+                duration: 0.5,
+                ease: 'power2.out'
+            })
+        }
     }
 
     setPaints()
@@ -234,6 +309,11 @@ export class VisualVehicle
             {
                 if(wheel.painted)
                     wheel.painted.material = material
+            }
+
+            if(this.underglow && typeof this.underglow.updateColor === 'function')
+            {
+                this.underglow.updateColor(name)
             }
         }
         
@@ -534,6 +614,18 @@ export class VisualVehicle
             this.parts.cell1.position.y = remapClamp(this.boostAnimation.mix, 0, 0.6, 0.2, 0)
             this.parts.cell3.position.y = remapClamp(this.boostAnimation.mix, 0.2, 0.8, 0.2, 0)
             this.parts.cell2.position.y = remapClamp(this.boostAnimation.mix, 0.4, 1, 0.2, 0)
+        }
+
+        // Underglow update (intensity increases with speed & boost)
+        if(this.underglow)
+        {
+            const speedRatio = remapClamp(Math.abs(physicalVehicle.forwardSpeed), 0, physicalVehicle.topSpeedBoost, 1.0, 2.0)
+            const boostRatio = this.game.player.boosting ? 1.5 : 1.0
+            
+            // Add a subtle wave pulsing animation using elapsed time
+            const pulse = Math.sin(this.game.ticker.elapsed * 5.0) * 0.15 + 1.0
+            
+            this.underglow.intensityUniform.value = 1.2 * speedRatio * boostRatio * pulse
         }
 
         // Screen position

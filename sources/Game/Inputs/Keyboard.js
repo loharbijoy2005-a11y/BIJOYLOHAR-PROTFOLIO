@@ -18,7 +18,7 @@ export default class Keyboard
         })
 
         // Key down event
-        addEventListener('keydown', (_event) =>
+        window.addEventListener('keydown', (_event) =>
         {
             // On input, but not Escape key
             if(document.activeElement.matches('input, textarea, [contenteditable]') && _event.code !== 'Escape')
@@ -29,7 +29,7 @@ export default class Keyboard
         })
 
         // Key up event
-        addEventListener('keyup', (_event) =>
+        window.addEventListener('keyup', (_event) =>
         {
             // Code
             const indexCode = this.pressed.indexOf(_event.code)
