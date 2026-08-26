@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Codebase Architecture Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: rgba(15, 23, 42, 0.75);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-glow: rgba(56, 189, 248, 0.3);
+            --font-family: 'Outfit', sans-serif;
+            --code-family: 'Space Grotesk', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #f1f5f9;
+            font-family: var(--font-family);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        #canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Glassmorphic Panel UI */
+        .glass-panel {
+            position: absolute;
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Header Panel */
+        .header-panel {
+            top: 24px;
+            left: 24px;
+            padding: 20px 24px;
+            max-width: 400px;
+        }
+
+        .header-panel h1 {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .header-panel p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Stats Panel */
+        .stats-panel {
+            bottom: 24px;
+            left: 24px;
+            padding: 16px 20px;
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-val {
+            font-family: var(--code-family);
+            font-weight: 700;
+            font-size: 16px;
+            color: #38bdf8;
+        }
+
+        .stat-lbl {
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* Info Card Panel */
+        .info-panel {
+            top: 24px;
+            right: 24px;
+            width: 320px;
+            padding: 24px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .info-panel.hidden {
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+
+        .node-type-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .node-name {
+            font-family: var(--code-family);
+            font-size: 18px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .node-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .node-meta {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .meta-lbl {
+            color: #64748b;
+        }
+
+        .meta-val {
+            color: #cbd5e1;
+            font-family: var(--code-family);
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            bottom: 24px;
+            right: 24px;
+            padding: 12px 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn.active {
+            background: #38bdf8;
+            color: #0b0f19;
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Color Coding Guide */
+        .legend {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Custom Back Button */
+        .back-btn {
+            position: absolute;
+            top: 24px;
+            left: calc(24px + 420px);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            border-radius: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .back-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+    <!-- Header Panel -->
+    <div class="glass-panel header-panel">
+        <h1>Portfolio Architecture Visualizer</h1>
+        <p>Interactive force-directed node graph mapping codebase dependencies, world areas, and structural nodes.</p>
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #38bdf8; box-shadow: 0 0 8px #38bdf8;"></span>
+                <span>Engine / Core</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #4ade80; box-shadow: 0 0 8px #4ade80;"></span>
+                <span>World Areas</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #fb923c; box-shadow: 0 0 8px #fb923c;"></span>
+                <span>Vehicle & Physics</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #f472b6; box-shadow: 0 0 8px #f472b6;"></span>
+                <span>Data & Config</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Portfolio button -->
+    <a href="index.html" class="glass-panel back-btn">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Back to Portfolio
+    </a>
+
+    <!-- Stats Panel -->
+    <div class="glass-panel stats-panel">
+        <div class="stat-item">
+            <span class="stat-val" id="node-count">0</span>
+            <span class="stat-lbl">Nodes</span>
+        </div>
+        <div class="stat-item" style="border-left: 1px solid rgba(255,255,255,0.08); padding-left: 20px;">
+            <span class="stat-val" id="link-count">0</span>
+            <span class="stat-lbl">Connections</span>
+        </div>
+        <div class="stat-item" style="border-left: 1px solid rgba(255,255,255,0.08); padding-left: 20px;">
+            <span class="stat-val">30 FPS</span>
+            <span class="stat-lbl">Simulation</span>
+        </div>
+    </div>
+
+    <!-- Node Inspector Card -->
+    <div class="glass-panel info-panel hidden" id="info-panel">
+        <div class="node-type-badge" id="node-type">Engine</div>
+        <div class="node-name" id="node-name">Game.js</div>
+        <div class="node-desc" id="node-desc">Core coordinator class initializing Three.js, controls, and world elements.</div>
+        <div class="node-meta">
+            <div class="meta-row">
+                <span class="meta-lbl">Path</span>
+                <span class="meta-val" id="node-path">/sources/Game/Game.js</span>
+            </div>
+            <div class="meta-row">
+                <span class="meta-lbl">Connections</span>
+                <span class="meta-val" id="node-links-count">5</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulation Controls -->
+    <div class="glass-panel controls-panel">
+        <button class="btn" id="btn-pulse">Trigger Pulse</button>
+        <button class="btn active" id="btn-physics">Physics On</button>
+        <button class="btn" id="btn-reset">Reset Positions</button>
+    </div>
+
+    <script>
+        // Graph Node Definitions representing the Portfolio architecture
+        const nodes = [
+            // Engine Core Nodes
+            { id: "Game.js", type: "engine", desc: "Core class that initializes the game, renderer, resources loader, physics engine, and main ticker loop.", path: "sources/Game/Game.js" },
+            { id: "Resources.js", type: "engine", desc: "Manages asset preloading, compressed/standard KTX textures, GLTF models, and coordinates loader progress screen.", path: "sources/Game/Resources.js" },
+            { id: "Rendering.js", type: "engine", desc: "Handles Three.js WebGPURenderer, viewport resizing, camera controls, post-processing filters, and scene setup.", path: "sources/Game/Rendering.js" },
+            { id: "Time.js", type: "engine", desc: "Custom clock and game ticker managing delta times, frame counts, elapsed speed ratios, and uniform updates.", path: "sources/Game/Time.js" },
+            { id: "Physics.js", type: "engine", desc: "Wraps Rapier3D physics library. Manages colliders, rigidbodies, friction, gravity, and simulation step cycles.", path: "sources/Game/Physics.js" },
+            { id: "TextCanvas.js", type: "engine", desc: "Generates custom WebGL text layers using 2D canvases mapped onto dynamic textures, keeping text sharp.", path: "sources/Game/TextCanvas.js" },
+            { id: "Audio.js", type: "engine", desc: "Controls all background audio layers, engine sounds pitch scaling, collision SFX, and toggle switches.", path: "sources/Game/Audio.js" },
+
+            // World Node
+            { id: "World.js", type: "world", desc: "Root coordinator for all physical interactive areas, background scenery, lights, and target bounds.", path: "sources/Game/World/World.js" },
+            { id: "Areas.js", type: "world", desc: "Manages transitions, trigger boundaries, and loading logic for individual sectors in the map.", path: "sources/Game/World/Areas/Areas.js" },
+
+            // Portfolio Sectors (Areas)
+            { id: "LandingArea.js", type: "world", desc: "Initial zone featuring the main title screen, starting vehicle ramp, and welcome board.", path: "sources/Game/World/Areas/LandingArea.js" },
+            { id: "ProjectsArea.js", type: "world", desc: "Displays featured projects on massive interactive boards. Features dynamic upright textures (fixed flipY bug!).", path: "sources/Game/World/Areas/ProjectsArea.js" },
+            { id: "LabArea.js", type: "world", desc: "Interactive experiments lab containing prototypes, mini-images, and interactive screens (fixed flipY bug!).", path: "sources/Game/World/Areas/LabArea.js" },
+            { id: "CareerArea.js", type: "world", desc: "Interactive timeline layout detailing professional roles, freelancers, work experiences, and tech stacks.", path: "sources/Game/World/Areas/CareerArea.js" },
+            { id: "BowlingArea.js", type: "world", desc: "Full minigame with physical bowling pins, ball launchers, scores, and resets using Rapier3D physics.", path: "sources/Game/World/Areas/BowlingArea.js" },
+            { id: "AchievementsArea.js", type: "world", desc: "Handles collectible badges, unlocking criteria, UI popups, and persistent progress values.", path: "sources/Game/World/Areas/AchievementsArea.js" },
+            { id: "SocialArea.js", type: "world", desc: "Connects interactive 3D links to external pages (Github, Twitter, LinkedIn) with glowing neon rings.", path: "sources/Game/World/Areas/SocialArea.js" },
+            { id: "TimeMachineArea.js", type: "world", desc: "Allows warping the portfolio theme dynamically, shifting layout assets and textures to retro modes.", path: "sources/Game/World/Areas/TimeMachineArea.js" },
+            { id: "AltarArea.js", type: "world", desc: "Easter-egg zone featuring customizable materials, glowing ritual nodes, and physics-driven props.", path: "sources/Game/World/Areas/AltarArea.js" },
+            { id: "BehindTheSceneArea.js", type: "world", desc: "Exposes raw debug states, performance graphs, bounding boxes, and camera coordinates.", path: "sources/Game/World/Areas/BehindTheSceneArea.js" },
+            { id: "CookieArea.js", type: "world", desc: "Sweet interactive physics cookie that triggers collisions, sound effects, and secret achievement triggers.", path: "sources/Game/World/Areas/CookieArea.js" },
+
+            // Vehicle / Physics Nodes
+            { id: "VisualVehicle.js", type: "vehicle", desc: "Visual model of the car. Implements underglow shader mesh, wheel animations, exhausts, paint updates.", path: "sources/Game/World/VisualVehicle.js" },
+            { id: "PhysicalVehicle.js", type: "vehicle", desc: "Physics simulator for the car. Computes torque, slip, drift friction, braking power, and collision bounding boxes.", path: "sources/Game/World/PhysicalVehicle.js" },
+            { id: "Keyboard.js", type: "vehicle", desc: "Listens to key down and key up states, managing smooth forward/reverse/turn controls.", path: "sources/Game/Inputs/Keyboard.js" },
+            { id: "Inputs.js", type: "vehicle", desc: "Merges keyboard, gamepad, and touch controls into unified vector inputs for the physical vehicle driver.", path: "sources/Game/Inputs/Inputs.js" },
+
+            // Data Nodes
+            { id: "social.js", type: "data", desc: "Static data configuration containing social media URLs, icons, and display coordinates.", path: "sources/data/social.js" },
+            { id: "consoleLog.js", type: "data", desc: "Customized logging wrapper styling debug prints with distinctive colors.", path: "sources/data/consoleLog.js" }
+        ];
+
+        // Node connections (Dependencies/Links)
+        const links = [
+            { source: "Game.js", target: "Resources.js" },
+            { source: "Game.js", target: "Rendering.js" },
+            { source: "Game.js", target: "Time.js" },
+            { source: "Game.js", target: "Physics.js" },
+            { source: "Game.js", target: "Audio.js" },
+            { source: "Game.js", target: "World.js" },
+            { source: "Game.js", target: "Inputs.js" },
+
+            { source: "World.js", target: "Areas.js" },
+            { source: "World.js", target: "VisualVehicle.js" },
+            { source: "World.js", target: "PhysicalVehicle.js" },
+
+            { source: "Inputs.js", target: "Keyboard.js" },
+            { source: "PhysicalVehicle.js", target: "Inputs.js" },
+            { source: "PhysicalVehicle.js", target: "Physics.js" },
+            { source: "VisualVehicle.js", target: "PhysicalVehicle.js" },
+
+            // Connect Areas to Areas.js container
+            { source: "Areas.js", target: "LandingArea.js" },
+            { source: "Areas.js", target: "ProjectsArea.js" },
+            { source: "Areas.js", target: "LabArea.js" },
+            { source: "Areas.js", target: "CareerArea.js" },
+            { source: "Areas.js", target: "BowlingArea.js" },
+            { source: "Areas.js", target: "AchievementsArea.js" },
+            { source: "Areas.js", target: "SocialArea.js" },
+            { source: "Areas.js", target: "TimeMachineArea.js" },
+            { source: "Areas.js", target: "AltarArea.js" },
+            { source: "Areas.js", target: "BehindTheSceneArea.js" },
+            { source: "Areas.js", target: "CookieArea.js" },
+
+            // Functional dependencies
+            { source: "LandingArea.js", target: "TextCanvas.js" },
+            { source: "ProjectsArea.js", target: "TextCanvas.js" },
+            { source: "LabArea.js", target: "TextCanvas.js" },
+            { source: "SocialArea.js", target: "social.js" },
+            { source: "Game.js", target: "consoleLog.js" }
+        ];
+
+        // Type color scheme
+        const colors = {
+            engine: { base: "#38bdf8", glow: "rgba(56, 189, 248, 0.4)", text: "#0284c7" },
+            world: { base: "#4ade80", glow: "rgba(74, 222, 128, 0.4)", text: "#16a34a" },
+            vehicle: { base: "#fb923c", glow: "rgba(251, 146, 60, 0.4)", text: "#ea580c" },
+            data: { base: "#f472b6", glow: "rgba(244, 114, 182, 0.4)", text: "#db2777" }
+        };
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        
+        let width, height;
+        let activeNode = null;
+        let hoveredNode = null;
+        let dragNode = null;
+        let runPhysics = true;
+        let pulses = [];
+
+        // Track stats
+        document.getElementById("node-count").textContent = nodes.length;
+        document.getElementById("link-count").textContent = links.length;
+
+        // Resize Canvas
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        // Initialize node positions (circle layout around center)
+        nodes.forEach((node, i) => {
+            const angle = (i / nodes.length) * Math.PI * 2;
+            const radius = 220 + Math.random() * 50;
+            node.x = width / 2 + Math.cos(angle) * radius;
+            node.y = height / 2 + Math.sin(angle) * radius;
+            node.vx = 0;
+            node.vy = 0;
+            node.radius = node.type === "engine" || node.id === "World.js" ? 22 : 16;
+            node.mass = node.radius * 1.5;
+        });
+
+        // Trigger Data Flow Pulses
+        function triggerPulse() {
+            links.forEach(link => {
+                pulses.push({
+                    link: link,
+                    progress: 0,
+                    speed: 0.01 + Math.random() * 0.015,
+                    size: 2 + Math.random() * 3
+                });
+            });
+        }
+        
+        // Setup mouse listeners for dragging
+        let mouseX = 0, mouseY = 0;
+        let isMouseDown = false;
+
+        function getMousePos(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        }
+
+        canvas.addEventListener("mousemove", (e) => {
+            getMousePos(e);
+            if (dragNode) {
+                dragNode.x = mouseX;
+                dragNode.y = mouseY;
+                dragNode.vx = 0;
+                dragNode.vy = 0;
+                return;
+            }
+
+            // Detect Hover
+            hoveredNode = null;
+            for (let node of nodes) {
+                const dx = node.x - mouseX;
+                const dy = node.y - mouseY;
+                if (dx * dx + dy * dy < node.radius * node.radius * 1.5) {
+                    hoveredNode = node;
+                    break;
+                }
+            }
+        });
+
+        canvas.addEventListener("mousedown", (e) => {
+            isMouseDown = true;
+            if (hoveredNode) {
+                dragNode = hoveredNode;
+                activeNode = hoveredNode;
+                showInspector(activeNode);
+            } else {
+                activeNode = null;
+                hideInspector();
+            }
+        });
+
+        window.addEventListener("mouseup", () => {
+            isMouseDown = false;
+            dragNode = null;
+        });
+
+        // Inspector UI Controller
+        const infoPanel = document.getElementById("info-panel");
+        const nodeType = document.getElementById("node-type");
+        const nodeName = document.getElementById("node-name");
+        const nodeDesc = document.getElementById("node-desc");
+        const nodePath = document.getElementById("node-path");
+        const nodeLinksCount = document.getElementById("node-links-count");
+
+        function showInspector(node) {
+            infoPanel.classList.remove("hidden");
+            nodeType.textContent = node.type;
+            nodeType.style.background = colors[node.type].base;
+            nodeType.style.color = "#000";
+            nodeName.textContent = node.id;
+            nodeDesc.textContent = node.desc;
+            nodePath.textContent = `/${node.path}`;
+            
+            // Count connections
+            const count = links.filter(l => l.source === node.id || l.target === node.id).length;
+            nodeLinksCount.textContent = count;
+        }
+
+        function hideInspector() {
+            infoPanel.classList.add("hidden");
+        }
+
+        // Toggle Buttons Listeners
+        document.getElementById("btn-pulse").addEventListener("click", triggerPulse);
+        
+        const physicsBtn = document.getElementById("btn-physics");
+        physicsBtn.addEventListener("click", () => {
+            runPhysics = !runPhysics;
+            physicsBtn.textContent = runPhysics ? "Physics On" : "Physics Off";
+            physicsBtn.classList.toggle("active", runPhysics);
+        });
+
+        document.getElementById("btn-reset").addEventListener("click", () => {
+            nodes.forEach((node, i) => {
+                const angle = (i / nodes.length) * Math.PI * 2;
+                const radius = 220;
+                node.x = width / 2 + Math.cos(angle) * radius;
+                node.y = height / 2 + Math.sin(angle) * radius;
+                node.vx = 0;
+                node.vy = 0;
+            });
+        });
+
+        // Main Physics Simulation & Render Loop
+        function tick() {
+            if (runPhysics) {
+                // 1. Repulsion between all node pairs (Coulomb Force)
+                for (let i = 0; i < nodes.length; i++) {
+                    const n1 = nodes[i];
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const n2 = nodes[j];
+                        const dx = n2.x - n1.x;
+                        const dy = n2.y - n1.y;
+                        const distSq = dx * dx + dy * dy + 1;
+                        const dist = Math.sqrt(distSq);
+                        
+                        if (dist < 320) {
+                            const force = (1.5 * (n1.mass * n2.mass)) / distSq;
+                            const fx = (dx / dist) * force;
+                            const fy = (dy / dist) * force;
+                            
+                            if (n1 !== dragNode) {
+                                n1.vx -= fx;
+                                n1.vy -= fy;
+                            }
+                            if (n2 !== dragNode) {
+                                n2.vx += fx;
+                                n2.vy += fy;
+                            }
+                        }
+                    }
+                }
+
+                // 2. Spring Forces along links (Hooke's Law)
+                links.forEach(link => {
+                    const n1 = nodes.find(n => n.id === link.source);
+                    const n2 = nodes.find(n => n.id === link.target);
+                    if (!n1 || !n2) return;
+
+                    const dx = n2.x - n1.x;
+                    const dy = n2.y - n1.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy) + 0.1;
+                    
+                    const restLength = 120;
+                    const k = 0.015; // Spring stiffness
+                    const force = (dist - restLength) * k;
+                    
+                    const fx = (dx / dist) * force;
+                    const fy = (dy / dist) * force;
+
+                    if (n1 !== dragNode) {
+                        n1.vx += fx;
+                        n1.vy += fy;
+                    }
+                    if (n2 !== dragNode) {
+                        n2.vx -= fx;
+                        n2.vy -= fy;
+                    }
+                });
+
+                // 3. Gravity attraction to center to prevent drift
+                const centerX = width / 2;
+                const centerY = height / 2;
+                nodes.forEach(node => {
+                    if (node === dragNode) return;
+
+                    const dx = centerX - node.x;
+                    const dy = centerY - node.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy) + 0.1;
+                    
+                    const gravityStrength = 0.002;
+                    node.vx += dx * gravityStrength;
+                    node.vy += dy * gravityStrength;
+
+                    // Apply friction/damping
+                    node.vx *= 0.85;
+                    node.vy *= 0.85;
+
+                    // Update positions
+                    node.x += node.vx;
+                    node.y += node.vy;
+
+                    // Screen boundaries clamping
+                    node.x = Math.max(node.radius, Math.min(width - node.radius, node.x));
+                    node.y = Math.max(node.radius, Math.min(height - node.radius, node.y));
+                });
+            }
+
+            // Draw Clean Screen
+            ctx.fillStyle = "#090d16";
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw grid lines
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.015)";
+            ctx.lineWidth = 1;
+            const gridSize = 50;
+            for (let x = 0; x < width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+            for (let y = 0; y < height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+
+            // Draw Links
+            ctx.lineWidth = 1.5;
+            links.forEach(link => {
+                const n1 = nodes.find(n => n.id === link.source);
+                const n2 = nodes.find(n => n.id === link.target);
+                if (!n1 || !n2) return;
+
+                // Highlight connections of active node
+                const isRelated = activeNode && (activeNode.id === n1.id || activeNode.id === n2.id);
+                
+                ctx.beginPath();
+                ctx.moveTo(n1.x, n1.y);
+                ctx.lineTo(n2.x, n2.y);
+
+                if (isRelated) {
+                    ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+                    ctx.lineWidth = 2.5;
+                } else {
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+                    ctx.lineWidth = 1.2;
+                }
+                ctx.stroke();
+            });
+
+            // Update & Render Pulses
+            pulses = pulses.filter(p => p.progress < 1.0);
+            pulses.forEach(p => {
+                const n1 = nodes.find(n => n.id === p.link.source);
+                const n2 = nodes.find(n => n.id === p.link.target);
+                if (!n1 || !n2) return;
+
+                p.progress += p.speed;
+                const px = n1.x + (n2.x - n1.x) * p.progress;
+                const py = n1.y + (n2.y - n1.y) * p.progress;
+
+                // Glowing particle
+                ctx.shadowColor = "#38bdf8";
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = "#e0f2fe";
+                ctx.beginPath();
+                ctx.arc(px, py, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0; // Reset
+            });
+
+            // Draw Nodes
+            nodes.forEach(node => {
+                const isHovered = hoveredNode === node;
+                const isActive = activeNode === node;
+                const scheme = colors[node.type];
+
+                // Outer aura/glow
+                ctx.shadowColor = scheme.base;
+                ctx.shadowBlur = isActive ? 18 : (isHovered ? 12 : 5);
+                ctx.fillStyle = scheme.base;
+
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Draw inner circle
+                ctx.shadowBlur = 0; // Reset glow
+                ctx.fillStyle = "#0b0f19";
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, node.radius - 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Small center core
+                ctx.fillStyle = scheme.base;
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Draw Text Label
+                ctx.fillStyle = isHovered || isActive ? "#f8fafc" : "#94a3b8";
+                ctx.font = isHovered || isActive ? "600 13px Outfit" : "400 11px Outfit";
+                ctx.textAlign = "center";
+                ctx.fillText(node.id, node.x, node.y - node.radius - 8);
+            });
+
+            requestAnimationFrame(tick);
+        }
+
+        // Trigger an initial data flow pulse on load
+        setTimeout(() => {
+            triggerPulse();
+            setInterval(triggerPulse, 4000); // Continuous heartbeats
+        }, 1000);
+
+        tick();
+    </script>
+</body>
+</html>
