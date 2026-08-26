@@ -479,10 +479,13 @@ export class ProjectsArea extends Area
                 resource = {}
                 resource.loaded = false
 
-                const loader = this.game.resourcesLoader.getLoader('textureKtx')
+                const compressed = !!import.meta.env.VITE_COMPRESSED
+                const textureFormat = compressed ? 'textureKtx' : 'texture'
+                const finalPath = compressed ? path : path.replace('.ktx', '.png')
+                const loader = this.game.resourcesLoader.getLoader(textureFormat)
 
                 loader.load(
-                    path,
+                    finalPath,
                     (loadedTexture) =>
                     {
                         resource.texture = loadedTexture

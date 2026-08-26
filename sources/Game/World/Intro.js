@@ -148,9 +148,12 @@ export class Intro
             let cachedTexture = this.text.textures.get(name)
             if(!cachedTexture)
             {
-                const loader = this.game.resourcesLoader.getLoader('textureKtx')
+                const compressed = !!import.meta.env.VITE_COMPRESSED
+                const textureFormat = compressed ? 'textureKtx' : 'texture'
+                const textureExtension = compressed ? 'ktx' : 'png'
                 
-                const resourcePath = `intro/${name}Label.ktx`
+                const loader = this.game.resourcesLoader.getLoader(textureFormat)
+                const resourcePath = `intro/${name}Label.${textureExtension}`
                 loader.load(
                     resourcePath,
                     (loadedTexture) =>

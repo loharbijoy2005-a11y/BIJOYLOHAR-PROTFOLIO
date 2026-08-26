@@ -465,10 +465,13 @@ export class LabArea extends Area
                 resource = {}
                 resource.loaded = false
 
-                const loader = this.game.resourcesLoader.getLoader('textureKtx')
+                const compressed = !!import.meta.env.VITE_COMPRESSED
+                const textureFormat = compressed ? 'textureKtx' : 'texture'
+                const finalPath = compressed ? path : path.replace('.ktx', '.png')
+                const loader = this.game.resourcesLoader.getLoader(textureFormat)
 
                 loader.load(
-                    path,
+                    finalPath,
                     (loadedTexture) =>
                     {
                         resource.texture = loadedTexture
@@ -838,10 +841,13 @@ export class LabArea extends Area
                         if(mini.startedLoading)
                             return
 
-                        const loader = this.game.resourcesLoader.getLoader('textureKtx')
+                        const compressed = !!import.meta.env.VITE_COMPRESSED
+                        const textureFormat = compressed ? 'textureKtx' : 'texture'
+                        const imageFile = compressed ? project.imageMini : project.imageMini.replace('.ktx', '.png')
+                        const loader = this.game.resourcesLoader.getLoader(textureFormat)
 
                         loader.load(
-                            `lab/images/${project.imageMini}`,
+                            `lab/images/${imageFile}`,
                             (loadedTexture) =>
                             {
                                 const alpha = uniform(0)
