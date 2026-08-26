@@ -1040,22 +1040,24 @@
 
             const nodeRepulsionRadius = 250;
             const linkRestLength = 100;
-            const springCoeff = 0.012;
-            const repulsionCoeff = 1.2;
-            const centerGravityCoeff = 0.003;
+            const springCoeff = 0.015;
+            const repulsionCoeff = 0.8;
+            const centerGravityCoeff = 0.005;
+            const maxSpeed = 10;
 
-            // 1. Repel nodes from each other (Coulomb Force)
+            // 1. Repel nodes from each other (Coulomb Force with softening factor)
             for (let i = 0; i < activeNodes.length; i++) {
                 const n1 = activeNodes[i];
                 for (let j = i + 1; j < activeNodes.length; j++) {
                     const n2 = activeNodes[j];
                     const dx = n2.x - n1.x;
                     const dy = n2.y - n1.y;
-                    const distSq = dx * dx + dy * dy + 0.1;
-                    const dist = Math.sqrt(distSq);
+                    const distSq = dx * dx + dy * dy;
+                    const dist = Math.sqrt(distSq) + 0.1;
 
                     if (dist < nodeRepulsionRadius) {
-                        const force = (repulsionCoeff * (n1.mass * n2.mass)) / distSq;
+                        // Softening factor (+1000) prevents extreme forces when close
+                        const force = (repulsionCoeff * (n1.mass * n2.mass)) / (distSq + 1000);
                         const fx = (dx / dist) * force;
                         const fy = (dy / dist) * force;
 
@@ -1095,16 +1097,23 @@
                 }
             });
 
-            // 3. Keep graph centered on screen (Gravity Force)
+            // 3. Keep graph centered on screen (Gravity Force) with velocity clamping
             activeNodes.forEach(node => {
                 if (node === dragNode) return;
 
                 node.vx += -node.x * centerGravityCoeff;
                 node.vy += -node.y * centerGravityCoeff;
 
-                // Apply damping / drag friction
-                node.vx *= 0.82;
-                node.vy *= 0.82;
+                // Apply damping / drag friction (0.85 is smooth and stable)
+                node.vx *= 0.85;
+                node.vy *= 0.85;
+
+                // Clamp maximum speed to avoid explosive velocity build-up
+                const speed = Math.sqrt(node.vx * node.vx + node.vy * node.vy);
+                if (speed > maxSpeed) {
+                    node.vx = (node.vx / speed) * maxSpeed;
+                    node.vy = (node.vy / speed) * maxSpeed;
+                }
 
                 // Step position
                 node.x += node.vx;
